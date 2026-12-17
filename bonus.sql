@@ -30,10 +30,10 @@ SELECT * FROM deliveries WHERE amount > (SELECT AVG(amount) FROM deliveries);
 SELECT
     CASE
         WHEN SUM(CASE WHEN MONTH(delivery_date) = 1 THEN amount ELSE 0 END) > SUM(CASE WHEN MONTH(delivery_date) = 2 THEN amount ELSE 0 END)
-        THEN 'Janvier est supérieur à Février'
+        THEN 'Le premier mois est supérieur à deuxième'
 
         WHEN SUM(CASE WHEN MONTH(delivery_date) = 1 THEN amount ELSE 0 END) < SUM(CASE WHEN MONTH(delivery_date) = 2 THEN amount ELSE 0 END)
-        THEN 'Février est supérieur à Janvier'
+        THEN 'deuxième mois est supérieur à Janvier'
 
         ELSE 'Les deux mois ont le même montant total'
     END AS comparaison
