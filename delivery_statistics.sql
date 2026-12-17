@@ -27,3 +27,5 @@ SELECT SUM(amount) AS total_montant_juin FROM deliveries WHERE MONTH(delivery_da
 
 --calculer le montant total des livraisons effectuées pendant un mois précis
 SELECT COUNT(amount) AS total_livraisons_mai FROM deliveries WHERE MONTH(delivery_date) = 6 AND YEAR(delivery_date) = 2026;
+
+SELECT *FROM deliveries;
